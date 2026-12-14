@@ -1,0 +1,42 @@
+name: Build unsigned IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project ZaiXian100F.xcodeproj -scheme ZaiXian100F \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Package IPA
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "APP=$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -r ZaiXian100F-1.0-unsigned.ipa Payload
+          ls -lh ZaiXian100F-1.0-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZaiXian100F-1.0-unsigned
+          path: ZaiXian100F-1.0-unsigned.ipa
+      - name: Release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: 在线100分 1.0
+          files: ZaiXian100F-1.0-unsigned.ipa

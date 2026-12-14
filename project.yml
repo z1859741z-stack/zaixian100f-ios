@@ -1,0 +1,21 @@
+name: ZaiXian100F
+options:
+  bundleIdPrefix: com.ethan
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  ZaiXian100F:
+    type: application
+    platform: iOS
+    sources:
+      - ZaiXian100F
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ethan.zaixian100f
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: ZaiXian100F/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
